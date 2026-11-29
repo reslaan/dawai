@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دوائي</title>
+<style>
+/*@CSS@*/
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <button type="button" id="menubtn" class="hmenu" aria-label="القائمة" aria-haspopup="dialog"></button>
+    <button type="button" id="hwho" hidden></button>
+    <div class="htxt">
+      <h1 id="title">الرئيسية</h1>
+      <p id="subtitle"></p>
+    </div>
+    <div id="hact" class="hact"></div>
+  </header>
+  <main id="view" aria-live="polite"></main>
+</div>
+
+<nav aria-label="التنقل"><div class="in" id="nav"></div></nav>
+
+<div class="drawer" id="drawer" hidden><div class="dpanel" id="dpanel" role="dialog" aria-modal="true" aria-label="القائمة"></div></div>
+<div class="sheet" id="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
+<div class="sheet picker" id="picker" hidden><div class="panel" id="pk-panel" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" hidden><span class="toast-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 15.5l7-7a3.5 3.5 0 0 0-5-5l-7 7a3.5 3.5 0 0 0 5 5zM7 9l5 5"/></svg></span><span id="toast-text"></span><button type="button" id="toast-btn"></button></div>
+
+<script>
+/*@JS@*/
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="14dp" android:background="@drawable/widget_bg" android:layoutDirection="rtl">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="top">
+        <ImageView android:id="@+id/w_ring" android:layout_width="44dp" android:layout_height="44dp" />
+        <FrameLayout android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        <TextView android:id="@+id/w_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/w_acc" android:maxLines="1" />
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <ImageView android:id="@+id/w_done_ic" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_wcheck_acc" android:visibility="gone" />
+    <TextView android:id="@+id/w_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="18sp" android:textColor="@color/w_ink" android:textStyle="bold" android:maxLines="2" android:ellipsize="end" android:textAlignment="viewStart" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="bottom" android:layout_marginTop="2dp">
+        <TextView android:id="@+id/w_sub" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="13sp" android:textColor="@color/w_muted" android:maxLines="2" android:ellipsize="end" android:textAlignment="viewStart" />
+        <FrameLayout android:id="@+id/w_check" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/w_circle" android:layout_marginStart="6dp">
+            <ImageView android:id="@+id/w_check_ic" android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="center" android:src="@drawable/ic_wcheck_btn" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

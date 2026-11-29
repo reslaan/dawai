@@ -1,0 +1,65 @@
+/* v2.45.3 one design system: the same colours for the same meaning everywhere
+   statuses: ok = done, late = overdue, attn = needs attention, sched = scheduled */
+:root{
+  --accent:#09665c; --bg:#f3f6f5; --ink:#182c29;
+  --good:#08734e; --good-soft:#dcefe6; --warn:#94500b; --warn-soft:#fbead6; --bad:#b42318; --bad-soft:#fbe1de;
+  --st-ok:var(--good); --st-ok-soft:var(--good-soft); --st-late:var(--warn); --st-late-soft:var(--warn-soft);
+  --st-attn:var(--bad); --st-attn-soft:var(--bad-soft); --st-sched:var(--muted); --st-sched-soft:var(--bg);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --accent:#75d6be; --accent-ink:#06211e; --bg:#101916; --ink:#e8f1ed;
+    --good:#76d8a6; --good-soft:#173628; --warn:#f3bc76; --warn-soft:#3e2e10; --bad:#ff9b90; --bad-soft:#40201c;
+  }
+}
+:root[data-theme="dark"]{
+  --accent:#75d6be; --accent-ink:#06211e; --bg:#101916; --ink:#e8f1ed;
+  --good:#76d8a6; --good-soft:#173628; --warn:#f3bc76; --warn-soft:#3e2e10; --bad:#ff9b90; --bad-soft:#40201c;
+}
+.st-chip{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 12px;border-radius:14px;font-size:13px;font-weight:700;white-space:nowrap;flex:none}
+.st-chip svg{width:14px;height:14px}
+.st-chip.ok{background:var(--st-ok-soft);color:var(--st-ok)}
+.st-chip.late{background:var(--st-late-soft);color:var(--st-late)}
+.st-chip.attn{background:var(--st-attn-soft);color:var(--st-attn)}
+.st-chip.sched{background:var(--st-sched-soft);color:var(--st-sched)}
+/* dose times use the same four */
+.tchip.done{background:var(--st-ok-soft);color:var(--st-ok)}
+.tchip.late{background:var(--st-late-soft);color:var(--st-late)}
+.pill.good{color:var(--st-ok)}
+.pill.warn{background:var(--st-late-soft);color:var(--st-late)}
+.pill.bad{background:var(--st-attn-soft);color:var(--st-attn)}
+/* Ramadan confirmation */
+.rmd-med{padding:12px 14px}.rmd-med.ask{box-shadow:0 0 0 2px var(--st-attn-soft),var(--shadow)}
+.rmd-btns{gap:8px;flex-wrap:wrap}.rmd-btns .btn{flex:1;min-width:140px}
+/* prescription review */
+.rxnote{background:var(--accent-soft);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.rxnote b{font-size:15px}.rxnote span{font-size:13.5px;line-height:1.65}
+.rxcount{font-size:14px;font-weight:700;margin:2px 4px}
+.rxitem{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;text-align:start;color:inherit;min-height:64px}
+.rxitem + .rxitem{border-top:1px solid var(--line)}
+.rxitem .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rxitem b{font-size:15.5px}.rxitem .sub{font-size:13px;color:var(--muted)}
+.rxlist{background:var(--card);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.rxhint{background:var(--st-late-soft);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.65;color:var(--ink)}
+.rxhint b{color:var(--st-late)}
+/* checking a report read from a picture or a PDF */
+.labcheck{border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.labcheck .lc-t{padding:12px 14px;background:var(--st-late-soft);display:flex;flex-direction:column;gap:2px}
+.labcheck .lc-t b{font-size:15px}.labcheck .lc-t span{font-size:13.5px;line-height:1.65}
+.labcheck .switch{padding:10px 14px;margin:0;min-height:52px}
+.labcheck.ok{border-color:var(--st-ok)}.labcheck.ok .lc-t{background:var(--st-ok-soft)}
+/* v2.45.4 summary before saving a new medicine */
+.fsum{background:var(--bg);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.fs-h{display:flex;align-items:center;gap:12px;padding-bottom:8px}
+.fs-h .medic{width:42px;height:42px;border-radius:12px;flex:none}
+.fs-h .info{display:flex;flex-direction:column;min-width:0}.fs-h b{font-size:16px}.fs-h .sub{font-size:13px;color:var(--muted)}
+.fs-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.fs-k{flex:none;width:68px;font-size:13.5px;color:var(--muted);padding-top:2px}
+.fs-v{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:14.5px;font-weight:600}
+.fs-v .tchips{margin-top:0}
+.fs-e{flex:none;min-height:44px;margin:-10px 0;padding:0 4px;color:var(--accent);font-size:13.5px;font-weight:600}
+/* v2.45.4 privacy and medical notice */
+.mnotice{display:flex;gap:12px;align-items:flex-start;background:var(--accent-soft);border-radius:18px;padding:14px}
+.mnotice > svg{flex:none;width:24px;height:24px;color:var(--accent);margin-top:2px}
+.mnotice .info{display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.7}.mnotice b{font-size:15px}
+.policy-in{font-size:15px;line-height:1.8}.policy-in h2{font-size:16px;margin:18px 0 4px;color:var(--accent)}
+.policy-in ul{padding-inline-start:20px;margin:4px 0}.policy-in li,.policy-in p{margin:4px 0}.policy-in .muted{font-size:13px}

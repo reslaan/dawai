@@ -1,0 +1,47 @@
+/* v2.40: medical file header, «my cards», record date line */
+.pf-blood{flex:none;width:62px;height:62px;border-radius:19px;background:var(--bad-soft);color:var(--bad);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.pf-blood svg{width:16px;height:16px}.pf-blood b{font-size:19px;line-height:1}
+.pf-rows{background:var(--bg);border-radius:16px;overflow:hidden}
+.pf-row{display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:30px}
+.pf-row + .pf-row{border-top:1px solid var(--line)}
+.pf-k{flex:none;width:88px;font-size:13.5px;color:var(--muted)}
+.pf-v{flex:1;min-width:0;font-size:14.5px;font-weight:600;gap:6px}
+.pf-ct{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pf-ct .btn{min-height:40px}
+.pf-nudge{display:flex;align-items:center;gap:10px;background:var(--accent-soft);border-radius:16px;padding:12px 14px;text-align:start;color:var(--ink);font-size:14px;line-height:1.6}
+.pf-nudge b{color:var(--accent);flex:none}
+.pf-acts{display:flex;gap:8px}.pf-acts .ebtn{flex:1}.pf-acts .btn.soft{flex:none}
+.wallet{background:var(--card);border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--bord,transparent);overflow:hidden}
+.wl-head{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;min-height:64px;text-align:start;color:inherit}
+.wl-ic{flex:none;width:42px;height:42px;border-radius:13px;background:#33505f;color:#fff;display:grid;place-items:center}.wl-ic svg{width:22px;height:22px}
+.wl-head .info{flex:1;min-width:0;display:flex;flex-direction:column}.wl-head b{font-size:16px}.wl-head .info span{font-size:13px;color:var(--muted)}
+.wl-chev svg{width:20px;height:20px;color:var(--muted);transition:transform .2s;transform:rotate(90deg)}
+.wl-chev .chev.open{transform:rotate(-90deg)}
+.wl-body{display:flex;flex-direction:column;gap:10px;padding:0 10px 10px}
+.wcard{position:relative;overflow:hidden;border-radius:20px;padding:14px 16px;color:#fff;display:flex;flex-direction:column;gap:10px;min-height:160px;box-sizing:border-box}
+.wcard::after{content:"";position:absolute;inset-inline-end:-40px;bottom:-70px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.wcard > *{position:relative;z-index:1}
+.wid{background:linear-gradient(135deg,#33505f,#1d313c)}
+.wins{background:linear-gradient(135deg,#0f7c86,#0b5563)}
+.wc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wc-t{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;min-width:0}.wc-t svg{width:20px;height:20px;flex:none}
+.wc-edit{color:#fff;font-size:13.5px;font-weight:600;min-height:40px;padding:0 6px;opacity:.9}
+.wc-badge{height:26px;padding:0 10px;border-radius:13px;background:rgba(255,255,255,.2);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center}
+.wc-num{font-size:23px;letter-spacing:1px;font-variant-numeric:tabular-nums;text-align:end;overflow-wrap:anywhere}
+.wc-sub{font-size:12.5px;opacity:.88}
+.wc-mem{display:flex;flex-direction:column;gap:2px}
+.wc-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto}
+.wc-b{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:20px;background:rgba(255,255,255,.16);color:#fff;font-size:13.5px;font-weight:600}
+.wc-b svg{width:16px;height:16px}
+.wc-exp{margin-inline-start:auto;font-size:13px;opacity:.92}
+.wc-exp.warn{opacity:1;background:#fde7c8;color:#8a4205;border-radius:13px;padding:3px 10px;font-weight:700}
+.wadd{display:flex;align-items:center;gap:12px;width:100%;border:2px dashed var(--line);border-radius:20px;padding:14px;text-align:start;color:inherit;background:none}
+.wa-i{flex:none;width:46px;height:46px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}.wa-i svg{width:22px;height:22px}
+.wadd .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.wadd b{font-size:15.5px}.wadd .info span{font-size:13px;color:var(--muted);line-height:1.5}
+.wa-p{flex:none;width:40px;height:40px;border-radius:20px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}.wa-p svg{width:20px;height:20px}
+.rday{position:relative;grid-template-columns:52px minmax(0,1fr)}
+.rday::before{content:"";position:absolute;inset-inline-start:25px;top:0;bottom:-10px;width:2px;background:var(--line)}
+.rd-date{position:relative;z-index:1;align-self:start;margin-top:6px;padding:5px 0;width:52px;border-radius:16px;background:var(--card);border:2px solid var(--accent);box-sizing:border-box}
+.rd-date b{font-size:17px;line-height:20px}.rd-date span{font-size:12px}
+.rday.today .rd-date{background:var(--accent)}.rday.today .rd-date b,.rday.today .rd-date span{color:var(--accent-ink)}
+

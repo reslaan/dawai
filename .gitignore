@@ -1,0 +1,17 @@
+node_modules/
+build/
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+sideload.properties
+local.properties
+.gradle/
+.idea/
+# old prototypes and sound-design working files
+parts/
+module_health.js
+sounds/*.wav
+sounds/*.mp3
+sounds/mp3/

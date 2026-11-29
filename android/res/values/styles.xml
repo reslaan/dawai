@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/card</item>
+        <item name="android:colorAccent">#0b6b63</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="CallTheme" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/call</item>
+        <item name="android:statusBarColor">@color/call</item>
+        <item name="android:navigationBarColor">@color/call</item>
+    </style>
+    <color name="call">#0a2e2a</color>
+    <color name="bg">#eef3f2</color>
+    <color name="card">#ffffff</color>
+</resources>

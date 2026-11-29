@@ -1,0 +1,11 @@
+/* v2.38: back inside sheets, sheets over the menu, one back on pages */
+.sh-head{display:flex;align-items:center;gap:6px;margin-inline-start:-8px}
+.sh-head h2{margin:0;flex:1;min-width:0}
+.sh-back{flex:none;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:var(--ink)}
+.sh-back svg{width:22px;height:22px}
+.sh-back.inrow{margin-inline-start:-8px}
+.sh-head.only{margin-bottom:-8px}
+.sheet.overdrawer{z-index:12}
+.drawer.instant .dpanel{animation:none}
+body.hasback .backbar{display:none}
+

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">دوائي</string>
+    <string name="widget_desc">الجرعة التالية مع زر لتسجيلها</string>
+    <string name="share_label">حفظ في دوائي</string>
+</resources>

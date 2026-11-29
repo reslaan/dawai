@@ -1,0 +1,18 @@
+/* v2.34 sound picker */
+.snd-list{display:flex;flex-direction:column;gap:2px}
+.snd-row{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:16px}
+.snd-row.on{background:var(--accent-soft)}
+.snd-play{flex:none;width:46px;height:46px;border-radius:23px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.snd-row.on .snd-play{background:var(--card)}
+.snd-play svg{width:20px;height:20px}
+.snd-play.pl{background:var(--accent);color:var(--accent-ink)}
+.snd-pick{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:52px;text-align:start;color:inherit}
+.snd-pick .info{flex:1;min-width:0;display:flex;flex-direction:column}
+.snd-pick b{font-size:15.5px}.snd-pick .info span{font-size:13px;color:var(--muted);line-height:1.45}
+.snd-row[class*=on] .who-r,.snd-pick[aria-checked="true"] .who-r{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.eq{display:flex;align-items:center;gap:3px;height:16px}
+.eq i{width:3px;border-radius:2px;background:currentColor;animation:eq .8s ease-in-out infinite}
+.eq i:nth-child(1){height:8px}.eq i:nth-child(2){height:16px;animation-delay:.2s}.eq i:nth-child(3){height:11px;animation-delay:.4s}
+@keyframes eq{50%{transform:scaleY(.4)}}
+@media (prefers-reduced-motion:reduce){.eq i{animation:none}}
+
