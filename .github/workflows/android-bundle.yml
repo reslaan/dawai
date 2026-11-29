@@ -1,0 +1,79 @@
+# Builds the Google Play App Bundle (.aab) on GitHub.
+# Run it from Actions → "Android bundle" → Run workflow, or push a tag like v2.45.5.
+# The bundle is signed with the upload key when these repository secrets exist:
+#   DAWAI_UPLOAD_KEYSTORE_B64  the upload keystore (.jks) as base64
+#   DAWAI_UPLOAD_KS_PASS       its password
+#   DAWAI_UPLOAD_KEY_ALIAS     the key alias (upload)
+#   DAWAI_UPLOAD_KEY_PASS      the key password (same as the keystore password for .jks made by keytool)
+name: Android bundle
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Build the web app and run the engine tests
+        run: |
+          npm ci
+          npm test
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Android SDK platform 36
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0" > /dev/null
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.14.3
+
+      - name: Upload key
+        env:
+          KS_B64: ${{ secrets.DAWAI_UPLOAD_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            echo "DAWAI_UPLOAD_KS=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No upload key secrets: the bundle will be unsigned and Google Play will refuse it."
+          fi
+
+      - name: Build the bundle
+        env:
+          DAWAI_UPLOAD_KS_PASS: ${{ secrets.DAWAI_UPLOAD_KS_PASS }}
+          DAWAI_UPLOAD_KEY_ALIAS: ${{ secrets.DAWAI_UPLOAD_KEY_ALIAS }}
+          DAWAI_UPLOAD_KEY_PASS: ${{ secrets.DAWAI_UPLOAD_KEY_PASS }}
+        run: gradle -p android --no-daemon bundleRelease
+
+      - name: Name and check the bundle
+        id: out
+        run: |
+          VN=$(grep -E '^versionName=' android/version.properties | cut -d= -f2)
+          VC=$(grep -E '^versionCode=' android/version.properties | cut -d= -f2)
+          OUT="dawai-$VN-$VC.aab"
+          cp android/build/outputs/bundle/release/*.aab "$OUT"
+          if [ -n "${DAWAI_UPLOAD_KS:-}" ]; then jarsigner -verify "$OUT" | tail -1; fi
+          echo "file=$OUT" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.out.outputs.file }}
+          path: ${{ steps.out.outputs.file }}
+          if-no-files-found: error
